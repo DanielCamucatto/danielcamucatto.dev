@@ -60,7 +60,6 @@ O event binding é usado para interagir com o usuário, e cada ação desse even
 Para utilizar o event binding, colocamos parênteses (**`()`**) na tag do template, seguido pela ação que desejamos executar. Por exemplo:
 
 ```jsx
-htmlCopy code
 <button (click)="salvarTarefa()">Salvar</button>
 
 ```

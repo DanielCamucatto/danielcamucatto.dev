@@ -26,7 +26,6 @@ Para criar uma diretiva no Angular, é necessário criar um arquivo TypeScript o
 Vejamos um exemplo de uma diretiva de atributo que adiciona um comportamento personalizado a um elemento HTML existente:
 
 ```tsx
-typescriptCopy code
 import { Directive, ElementRef, Input } from '@angular/core';
 
 @Directive({
@@ -48,7 +47,6 @@ export class MyDirective {
 Para utilizar a diretiva, basta adicionar o seletor ao elemento HTML, como no exemplo a seguir:
 
 ```html
-htmlCopy code
 <div my-directive my-prop="Olá, Mundo!"></div>
 
 ```
@@ -60,7 +58,6 @@ Dessa forma, a diretiva **`my-directive`** adicionará o comportamento personali
 Agora, vamos criar um exemplo prático de uma diretiva de atributo chamada **`my-border`**, que adiciona uma borda a um elemento HTML.
 
 ```tsx
-typescriptCopy code
 import { Directive, ElementRef, Input } from '@angular/core';
 
 @Directive({
@@ -82,7 +79,6 @@ export class MyBorderDirective {
 Para utilizar essa diretiva, basta adicionar o seletor ao elemento HTML desejado:
 
 ```html
-htmlCopy code
 <div my-border my-prop="Olá, Mundo!"></div>
 
 ```
@@ -94,7 +90,6 @@ Ao fazer isso, a diretiva **`my-border`** será aplicada e adicionará uma borda
 Agora, vamos criar uma diretiva de elemento chamada **`my-element`**, que criará um novo elemento HTML com um comportamento personalizado.
 
 ```tsx
-typescriptCopy code
 import { Directive, ElementRef, Input } from '@angular/core';
 
 @Directive({
@@ -116,7 +111,6 @@ export class MyElementDirective {
 Para utilizar essa diretiva, basta adicionar o seletor ao elemento HTML desejado:
 
 ```html
-htmlCopy code
 <my-element my-prop="Olá, Mundo!"></my-element>
 
 ```

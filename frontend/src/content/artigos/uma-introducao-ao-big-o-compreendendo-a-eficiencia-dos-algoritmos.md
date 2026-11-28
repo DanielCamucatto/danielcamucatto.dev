@@ -73,7 +73,7 @@ Nessa categoria, o tempo de execução do algoritmo cresce proporcionalmente ao 
 
 ### **O(2^n) - Tempo de execução exponencial**
 
-Nessa categoria, o tempo de execução do algoritmo cresce de forma exponencial à medida que o tamanho da entrada aumenta. Algoritmos com complexidade O(2^n) são considerados muito ineficientes e geralmente impraticáveis para entradas grandes. Um exemplo é o problema do caixeiro viajante, onde todas as possíveis combinações de caminhos devem ser exploradas.
+Nessa categoria, o tempo de execução do algoritmo cresce de forma exponencial à medida que o tamanho da entrada aumenta. Algoritmos com complexidade O(2^n) são considerados muito ineficientes e geralmente impraticáveis para entradas grandes. Um exemplo é calcular a sequência de Fibonacci com recursão sem memorização, em que cada chamada abre outras duas e os mesmos valores são recalculados várias vezes.
 
 ## Exemplos práticos
 
@@ -131,7 +131,6 @@ Neste exemplo, o algoritmo percorre todos os elementos da matriz **`arr`** e os 
 4. Exemplo O(n²):
 
 ```jsx
-javascriptCopy code
 function ordenarBubbleSort(arr) {
   const n = arr.length;
   for (let i = 0; i < n; i++) {
