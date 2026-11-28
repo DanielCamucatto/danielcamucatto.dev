@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslations } from '../../utils/translations';
 import { registrar } from '../../utils/analytics-eventos';
+import { avisoDeDepoimento } from '../../utils/aviso-depoimento';
 import { USUARIO_GITHUB, usuarioGithub } from '../../utils/github';
 
 interface Depoimento {
@@ -109,10 +110,7 @@ function Formulario({ chave }: { chave: string }) {
       fetch('https://formspree.io/f/xyznpdbz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: 'Novo depoimento pendente no site',
-          message: `${String(dados.get('nome'))} enviou um depoimento. Revise em https://danielcamucatto.dev.br/admin/depoimentos/`,
-        }),
+        body: JSON.stringify(avisoDeDepoimento(String(dados.get('nome')), String(dados.get('texto')))),
       }).catch(() => {});
       formulario.reset();
       setTexto('');
@@ -133,15 +131,17 @@ function Formulario({ chave }: { chave: string }) {
   return (
     <form id="form-depoimento" className="form-depoimento" onSubmit={enviar} noValidate>
       <label>{t.nome} *<input name="nome" required maxLength={80} autoComplete="name" /></label>
-      <label>{t.cargo} {opcional}<input name="cargo" maxLength={80} /></label>
+      <label>{t.cargo}<input name="cargo" maxLength={80} />{opcional}</label>
       <label>{t.empresa} *<input name="empresa" required maxLength={80} /></label>
       <label>{t.linkedin} *<input name="linkedin" type="url" required maxLength={200} placeholder="https://www.linkedin.com/in/..." /></label>
-      <label>{t.email} * <small>{t.emailNota}</small><input name="email" type="email" required maxLength={120} autoComplete="email" /></label>
-      <label>{t.github} <small>{t.githubNota}</small>
+      <label>{t.email} *<input name="email" type="email" required maxLength={120} autoComplete="email" /><small>{t.emailNota}</small></label>
+      <label>{t.github}
         <input name="github" maxLength={100} autoComplete="off" autoCapitalize="off" spellCheck={false} value={github} onChange={(e) => setGithub(e.target.value)} />
+        <small>{t.githubNota}</small>
       </label>
-      <label className="largo">{t.foto} <small>{t.fotoNota}</small>
+      <label className="largo">{t.foto}
         <input name="foto" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setArquivo(e.target.files?.[0] ?? null)} />
+        <small>{t.fotoNota}</small>
       </label>
       {previa && <img className="largo previa" src={previa} alt={t.previa} onError={() => setPrevia('')} />}
       <label className="largo">{t.texto} *
