@@ -36,6 +36,23 @@ const [, larguraRemota = '1000', alturaRemota = '420'] = coverRemota?.match(/wid
 const ogImage = coverLocal
   ? new URL((await getImage({ src: coverLocal, width: 1200, format: 'jpg' })).src, Astro.site).href
   : coverRemota;
+// Dados estruturados: dizem ao Google o título, o autor e as datas do artigo
+const dadosArtigo = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate && updatedDate > pubDate ? updatedDate : pubDate).toISOString(),
+  image: ogImage,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  inLanguage: 'pt-BR',
+  keywords: tags.length > 0 ? tags.join(', ') : undefined,
+  author: { '@type': 'Person', name: 'Daniel Camuçatto', url: new URL('/', Astro.site).href },
+};
+// "<" escapado para um título ou resumo nunca fechar a tag <script>
+const jsonLd = JSON.stringify(dadosArtigo).replace(/</g, '\\u003c');
 ---
 
 <ArtigosLayout
@@ -46,6 +63,7 @@ const ogImage = coverLocal
   publishedTime={pubDate}
   voltar={{ href: '/artigos/', texto: 'Todos os artigos' }}
 >
+  <script is:inline type="application/ld+json" set:html={jsonLd} />
   <div class="barra-leitura" aria-hidden="true"></div>
   <article>
     <header class="cabecalho">
