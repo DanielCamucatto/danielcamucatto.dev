@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslations } from '../../utils/translations';
 import { registrar } from '../../utils/analytics-eventos';
+import { USUARIO_GITHUB, usuarioGithub } from '../../utils/github';
 
 interface Depoimento {
   id: string;
@@ -26,7 +27,6 @@ interface Turnstile {
 
 const janela = () => window as unknown as { turnstile?: Turnstile };
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-const USUARIO_GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
 // Recorta em quadrado e regrava em JPEG, o que também descarta metadados como a localização
 async function prepararFoto(arquivo: File): Promise<Blob> {
@@ -83,7 +83,7 @@ function Formulario({ chave }: { chave: string }) {
       setPrevia(url);
       return () => URL.revokeObjectURL(url);
     }
-    const usuario = github.trim().replace(/^@/, '');
+    const usuario = usuarioGithub(github);
     setPrevia('');
     if (!USUARIO_GITHUB.test(usuario)) return;
     // Espera a pessoa parar de digitar antes de buscar
@@ -138,7 +138,7 @@ function Formulario({ chave }: { chave: string }) {
       <label>{t.linkedin} *<input name="linkedin" type="url" required maxLength={200} placeholder="https://www.linkedin.com/in/..." /></label>
       <label>{t.email} * <small>{t.emailNota}</small><input name="email" type="email" required maxLength={120} autoComplete="email" /></label>
       <label>{t.github} <small>{t.githubNota}</small>
-        <input name="github" maxLength={40} autoComplete="off" autoCapitalize="off" spellCheck={false} value={github} onChange={(e) => setGithub(e.target.value)} />
+        <input name="github" maxLength={100} autoComplete="off" autoCapitalize="off" spellCheck={false} value={github} onChange={(e) => setGithub(e.target.value)} />
       </label>
       <label className="largo">{t.foto} <small>{t.fotoNota}</small>
         <input name="foto" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setArquivo(e.target.files?.[0] ?? null)} />
