@@ -118,6 +118,19 @@ describe('depoimentos', () => {
     expect(await todos(env)).toHaveLength(0);
   });
 
+  it.each([
+    'octocat',
+    '@octocat',
+    'https://github.com/octocat',
+    'github.com/octocat/',
+    'https://www.github.com/octocat?tab=repositories',
+  ])('guarda só o usuário do GitHub quando recebe %s', async (informado) => {
+    const { env } = ambiente();
+    expect((await receber(pedido({ github: informado }), env, rede())).status).toBe(201);
+    const linha = await env.DB!.prepare('SELECT github FROM depoimentos').first<{ github: string }>();
+    expect(linha!.github).toBe('octocat');
+  });
+
   it('limita envios por endereço e não grava o IP', async () => {
     const { env } = ambiente();
     for (let i = 0; i < 3; i++) await receber(pedido(), env, rede());

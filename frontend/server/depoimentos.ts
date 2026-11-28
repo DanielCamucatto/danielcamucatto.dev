@@ -1,3 +1,4 @@
+import { USUARIO_GITHUB, usuarioGithub } from '../src/utils/github';
 import { fotos } from './fotos';
 import type { Ambiente, Banco } from './tipos';
 
@@ -7,7 +8,6 @@ const ENVIOS_POR_HORA = 3;
 const MAXIMO_PENDENTES = 50;
 // Vale para a foto enviada e para a copiada do GitHub: ela é gravada no banco
 const FOTO_MAX = 300 * 1024;
-const USUARIO_GITHUB = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
 type Pronto = Ambiente & Required<Pick<Ambiente, 'DB' | 'TURNSTILE_SITE_KEY' | 'TURNSTILE_SECRET' | 'IP_SALT'>>;
 
@@ -103,7 +103,7 @@ export async function receber(request: Request, env: Ambiente, buscar: typeof fe
   const d = {
     nome: campo('nome'), cargo: campo('cargo'), empresa: campo('empresa'),
     linkedin: campo('linkedin'), email: campo('email'), texto: campo('texto'),
-    github: campo('github').replace(/^@/, ''),
+    github: usuarioGithub(campo('github')),
   };
   const dentro = (v: string, max: number, min = 1) => v.length >= min && v.length <= max;
   if (!dentro(d.nome, 80) || !dentro(d.cargo, 80, 0) || !dentro(d.empresa, 80) || !dentro(d.texto, 500)) return erro('campos');
