@@ -162,6 +162,7 @@ export default function Depoimentos() {
   const t = useTranslations().home.depoimentos;
   const [estado, setEstado] = useState<Estado | null>(null);
   const [aberto, setAberto] = useState(false);
+  const secao = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let vivo = true;
@@ -178,10 +179,40 @@ export default function Depoimentos() {
     return () => { vivo = false; };
   }, []);
 
+  // A seção só existe depois da resposta da API, tarde demais para o navegador seguir a âncora.
+  // Quem chega por /#depoimentos é levado até ela, já com o formulário aberto.
+  const pronto = estado !== null;
+  useEffect(() => {
+    if (!pronto) return;
+    let esperas: number[] = [];
+    const parar = () => {
+      esperas.forEach(clearTimeout);
+      esperas = [];
+    };
+    const seguirAncora = () => {
+      if (window.location.hash !== '#depoimentos') return;
+      setAberto(true);
+      parar();
+      // Salto direto, repetido porque o conteúdo acima ainda pode mudar de altura enquanto carrega
+      esperas = [0, 300, 1000, 2500].map((ms) =>
+        window.setTimeout(() => secao.current?.scrollIntoView({ behavior: 'instant', block: 'start' }), ms));
+    };
+    // Se a pessoa já está rolando ou digitando, a página não é mais puxada de volta
+    const gestos = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    gestos.forEach((g) => window.addEventListener(g, parar, { passive: true }));
+    window.addEventListener('hashchange', seguirAncora);
+    seguirAncora();
+    return () => {
+      parar();
+      gestos.forEach((g) => window.removeEventListener(g, parar));
+      window.removeEventListener('hashchange', seguirAncora);
+    };
+  }, [pronto]);
+
   if (!estado) return null;
 
   return (
-    <section id="depoimentos">
+    <section id="depoimentos" ref={secao}>
       <header className="dep-topo">
         <h2 className="grande">{t.titulo}</h2>
         <p className="muted">{t.intro}</p>
