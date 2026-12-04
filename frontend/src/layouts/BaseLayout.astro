@@ -14,7 +14,7 @@ interface Props {
 const { title, description, image, type = 'website', publishedTime, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Sem imagem própria (ex.: capa do artigo), usa a imagem padrão 1200x630 do site
-const ogImage = image ?? new URL('/og-2026-12.jpg', Astro.site).href;
+const ogImage = image ?? new URL('/og-2026-12b.jpg', Astro.site).href;
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 ---
 
