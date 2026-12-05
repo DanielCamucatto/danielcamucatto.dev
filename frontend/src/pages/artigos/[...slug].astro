@@ -8,6 +8,7 @@ import Cartao from '../../components/artigos/Cartao.astro';
 import avatar from '../../assets/avatar.webp';
 import { getArtigos, formatDate, readingTime, type Artigo } from '../../utils/artigos';
 import { relacionados } from '../../utils/temas';
+import { autor } from '../../utils/autor';
 
 export async function getStaticPaths() {
   const artigos = await getArtigos();
@@ -49,7 +50,8 @@ const dadosArtigo = {
   mainEntityOfPage: canonical,
   inLanguage: 'pt-BR',
   keywords: tags.length > 0 ? tags.join(', ') : undefined,
-  author: { '@type': 'Person', name: 'Daniel Camuçatto', url: new URL('/', Astro.site).href },
+  author: autor,
+  publisher: { '@id': autor['@id'] },
 };
 // "<" escapado para um título ou resumo nunca fechar a tag <script>
 const jsonLd = JSON.stringify(dadosArtigo).replace(/</g, '\\u003c');
