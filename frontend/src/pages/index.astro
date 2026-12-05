@@ -1,18 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import App from '../App';
+import { autor } from '../utils/autor';
 
-// Dados estruturados: ajudam o Google a ligar o nome ao site e aos perfis
-const pessoa = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Daniel Camuçatto',
-  alternateName: 'Daniel Santana Camuçatto',
-  jobTitle: 'Desenvolvedor Full Stack',
-  url: 'https://danielcamucatto.dev.br/',
-  image: 'https://danielcamucatto.dev.br/avatar.webp',
-  sameAs: ['https://github.com/danielcamucatto', 'https://linkedin.com/in/danielcamucatto', 'https://dev.to/danielcamucatto'],
-};
+// Dados estruturados: ajudam o Google e os assistentes de IA a ligar o nome ao site e aos perfis
+const pessoa = { '@context': 'https://schema.org', ...autor };
 ---
 
 <BaseLayout
