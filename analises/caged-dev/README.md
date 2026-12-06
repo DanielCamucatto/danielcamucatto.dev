@@ -5,7 +5,7 @@ Código do artigo "A bolha de TI estourou? O que os dados mostram".
 ```sh
 ./baixar.sh                      # ~3,8 GB em dados/, lista em lista-ftp.txt
 python3 extrair.py               # saida/totais.csv e saida/ti.csv (usa o 7z)
-python3 analisar.py              # saida/resumo.json
+python3 analisar.py              # saida/resumo.json (versionado; o resto de saida/ não)
 python3 graficos.py <destino>    # gráficos (matplotlib)
 ```
 
