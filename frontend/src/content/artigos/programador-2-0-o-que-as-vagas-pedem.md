@@ -49,7 +49,9 @@ Esse último trecho, de uma vaga de 2026, resume bem a mudança. O pedido deixou
 
 ## Então, o que é o "programador 2.0"?
 
-Juntando as duas partes do raio-x, o retrato é este:
+Esta série começou com um vídeo do Código Fonte TV, [O que faz um FDE (Forward Deployed Engineer)?](https://www.youtube.com/watch?v=iWGrbJeIWr8). FDE é a pessoa engenheira que trabalha perto do cliente, entendendo o problema do negócio e colocando a solução em produção. A pergunta que ficou foi: esse perfil é exceção ou é para onde o mercado está indo?
+
+O cargo em si ainda é raro: o termo apareceu em só 3 vagas de 2026, e em nenhuma antes. Mas os ingredientes dele estão em toda parte. Juntando as duas partes do raio-x, o retrato é este:
 
 1. **Menos vagas, mais exigentes.** A empresa contrata menos e pede mais experiência por contratação.
 2. **IA em duas frentes.** Ou você constrói com IA (LLM, RAG, agentes), ou programa com IA. As duas já aparecem como requisito, não como diferencial exótico.
