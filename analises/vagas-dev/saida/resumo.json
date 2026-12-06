@@ -1,0 +1,375 @@
+{
+  "periodo": "janeiro a novembro",
+  "vagas": {
+    "2021": 5194,
+    "2022": 3528,
+    "2023": 1022,
+    "2024": 668,
+    "2025": 522,
+    "2026": 427
+  },
+  "empresas": {
+    "2021": 3962,
+    "2022": 2706,
+    "2023": 740,
+    "2024": 482,
+    "2025": 336,
+    "2026": 285
+  },
+  "rotulos": {
+    "2021": {
+      "Júnior": 0.0809,
+      "Pleno": 0.542,
+      "Sênior": 0.247,
+      "Especialista": 0.1854,
+      "CLT": 0.5158,
+      "PJ": 0.4451,
+      "Remoto": 0.7557,
+      "Híbrido": 0.0,
+      "Presencial": 0.052
+    },
+    "2022": {
+      "Júnior": 0.0547,
+      "Pleno": 0.4297,
+      "Sênior": 0.2783,
+      "Especialista": 0.1372,
+      "CLT": 0.4337,
+      "PJ": 0.506,
+      "Remoto": 0.7639,
+      "Híbrido": 0.0196,
+      "Presencial": 0.042
+    },
+    "2023": {
+      "Júnior": 0.0665,
+      "Pleno": 0.4374,
+      "Sênior": 0.5362,
+      "Especialista": 0.2466,
+      "CLT": 0.3483,
+      "PJ": 0.589,
+      "Remoto": 0.7642,
+      "Híbrido": 0.1096,
+      "Presencial": 0.0783
+    },
+    "2024": {
+      "Júnior": 0.0778,
+      "Pleno": 0.3338,
+      "Sênior": 0.4341,
+      "Especialista": 0.1677,
+      "CLT": 0.274,
+      "PJ": 0.479,
+      "Remoto": 0.5449,
+      "Híbrido": 0.1647,
+      "Presencial": 0.1033
+    },
+    "2025": {
+      "Júnior": 0.1207,
+      "Pleno": 0.3276,
+      "Sênior": 0.3812,
+      "Especialista": 0.1954,
+      "CLT": 0.2778,
+      "PJ": 0.4904,
+      "Remoto": 0.5115,
+      "Híbrido": 0.205,
+      "Presencial": 0.0881
+    },
+    "2026": {
+      "Júnior": 0.0703,
+      "Pleno": 0.2857,
+      "Sênior": 0.4262,
+      "Especialista": 0.1241,
+      "CLT": 0.3864,
+      "PJ": 0.4965,
+      "Remoto": 0.6698,
+      "Híbrido": 0.274,
+      "Presencial": 0.0632
+    }
+  },
+  "termos_vagas": {
+    "2021": {
+      "ia": 0.0256,
+      "construir_com_ia": 0.0129,
+      "usar_ia_para_programar": 0.0023,
+      "ingles": 0.2095,
+      "testes": 0.3937,
+      "cloud": 0.3161,
+      "produto_negocio": 0.2229,
+      "fullstack": 0.1432,
+      "typescript": 0.1698,
+      "python": 0.1292,
+      "java": 0.1843,
+      "php": 0.1057,
+      "node": 0.2753,
+      "react": 0.3142
+    },
+    "2022": {
+      "ia": 0.0255,
+      "construir_com_ia": 0.0082,
+      "usar_ia_para_programar": 0.0023,
+      "ingles": 0.2389,
+      "testes": 0.4209,
+      "cloud": 0.3549,
+      "produto_negocio": 0.2959,
+      "fullstack": 0.1823,
+      "typescript": 0.1947,
+      "python": 0.1366,
+      "java": 0.1896,
+      "php": 0.0986,
+      "node": 0.2667,
+      "react": 0.3271
+    },
+    "2023": {
+      "ia": 0.0166,
+      "construir_com_ia": 0.0068,
+      "usar_ia_para_programar": 0.001,
+      "ingles": 0.2476,
+      "testes": 0.4002,
+      "cloud": 0.3748,
+      "produto_negocio": 0.3112,
+      "fullstack": 0.228,
+      "typescript": 0.2202,
+      "python": 0.1341,
+      "java": 0.2035,
+      "php": 0.1008,
+      "node": 0.2798,
+      "react": 0.319
+    },
+    "2024": {
+      "ia": 0.0749,
+      "construir_com_ia": 0.0434,
+      "usar_ia_para_programar": 0.0045,
+      "ingles": 0.238,
+      "testes": 0.3593,
+      "cloud": 0.3563,
+      "produto_negocio": 0.2725,
+      "fullstack": 0.2246,
+      "typescript": 0.2695,
+      "python": 0.2006,
+      "java": 0.1707,
+      "php": 0.1063,
+      "node": 0.2275,
+      "react": 0.3368
+    },
+    "2025": {
+      "ia": 0.2433,
+      "construir_com_ia": 0.1092,
+      "usar_ia_para_programar": 0.023,
+      "ingles": 0.2644,
+      "testes": 0.4023,
+      "cloud": 0.5517,
+      "produto_negocio": 0.4061,
+      "fullstack": 0.387,
+      "typescript": 0.3966,
+      "python": 0.3257,
+      "java": 0.1973,
+      "php": 0.092,
+      "node": 0.387,
+      "react": 0.4387
+    },
+    "2026": {
+      "ia": 0.2927,
+      "construir_com_ia": 0.178,
+      "usar_ia_para_programar": 0.1054,
+      "ingles": 0.4848,
+      "testes": 0.4754,
+      "cloud": 0.3232,
+      "produto_negocio": 0.3302,
+      "fullstack": 0.281,
+      "typescript": 0.2178,
+      "python": 0.2365,
+      "java": 0.2084,
+      "php": 0.0773,
+      "node": 0.2061,
+      "react": 0.2881
+    }
+  },
+  "termos_empresas": {
+    "2021": {
+      "ia": 0.0303,
+      "construir_com_ia": 0.0162,
+      "usar_ia_para_programar": 0.003,
+      "ingles": 0.2143,
+      "testes": 0.4142,
+      "cloud": 0.3362,
+      "produto_negocio": 0.2378,
+      "fullstack": 0.1537,
+      "typescript": 0.1956,
+      "python": 0.1295,
+      "java": 0.1855,
+      "php": 0.1227,
+      "node": 0.2892,
+      "react": 0.3554
+    },
+    "2022": {
+      "ia": 0.0281,
+      "construir_com_ia": 0.0107,
+      "usar_ia_para_programar": 0.003,
+      "ingles": 0.2435,
+      "testes": 0.418,
+      "cloud": 0.3529,
+      "produto_negocio": 0.2853,
+      "fullstack": 0.187,
+      "typescript": 0.2195,
+      "python": 0.1382,
+      "java": 0.1922,
+      "php": 0.1109,
+      "node": 0.2779,
+      "react": 0.3496
+    },
+    "2023": {
+      "ia": 0.0216,
+      "construir_com_ia": 0.0081,
+      "usar_ia_para_programar": 0.0014,
+      "ingles": 0.2581,
+      "testes": 0.3932,
+      "cloud": 0.3676,
+      "produto_negocio": 0.3541,
+      "fullstack": 0.2554,
+      "typescript": 0.2716,
+      "python": 0.1338,
+      "java": 0.1905,
+      "php": 0.1189,
+      "node": 0.2946,
+      "react": 0.3851
+    },
+    "2024": {
+      "ia": 0.0788,
+      "construir_com_ia": 0.0477,
+      "usar_ia_para_programar": 0.0062,
+      "ingles": 0.2199,
+      "testes": 0.4357,
+      "cloud": 0.3589,
+      "produto_negocio": 0.3112,
+      "fullstack": 0.2033,
+      "typescript": 0.2863,
+      "python": 0.1805,
+      "java": 0.1556,
+      "php": 0.1183,
+      "node": 0.2448,
+      "react": 0.3485
+    },
+    "2025": {
+      "ia": 0.1786,
+      "construir_com_ia": 0.0982,
+      "usar_ia_para_programar": 0.0208,
+      "ingles": 0.2649,
+      "testes": 0.4613,
+      "cloud": 0.5,
+      "produto_negocio": 0.4196,
+      "fullstack": 0.3393,
+      "typescript": 0.3601,
+      "python": 0.25,
+      "java": 0.1786,
+      "php": 0.0833,
+      "node": 0.3333,
+      "react": 0.3958
+    },
+    "2026": {
+      "ia": 0.3404,
+      "construir_com_ia": 0.2105,
+      "usar_ia_para_programar": 0.1263,
+      "ingles": 0.4246,
+      "testes": 0.4316,
+      "cloud": 0.3614,
+      "produto_negocio": 0.3754,
+      "fullstack": 0.2982,
+      "typescript": 0.2667,
+      "python": 0.2561,
+      "java": 0.193,
+      "php": 0.0632,
+      "node": 0.2386,
+      "react": 0.3228
+    }
+  },
+  "nivel": {
+    "2021": {
+      "cobertura": 0.7147,
+      "junior_estagio": 0.118,
+      "pleno": 0.7584,
+      "senior_especialista": 0.4987
+    },
+    "2022": {
+      "cobertura": 0.6298,
+      "junior_estagio": 0.0963,
+      "pleno": 0.6823,
+      "senior_especialista": 0.5509
+    },
+    "2023": {
+      "cobertura": 0.7613,
+      "junior_estagio": 0.1028,
+      "pleno": 0.5746,
+      "senior_especialista": 0.7288
+    },
+    "2024": {
+      "cobertura": 0.6497,
+      "junior_estagio": 0.129,
+      "pleno": 0.5138,
+      "senior_especialista": 0.7074
+    },
+    "2025": {
+      "cobertura": 0.6054,
+      "junior_estagio": 0.2025,
+      "pleno": 0.5411,
+      "senior_especialista": 0.6646
+    },
+    "2026": {
+      "cobertura": 0.6674,
+      "junior_estagio": 0.1088,
+      "pleno": 0.4281,
+      "senior_especialista": 0.6596
+    }
+  },
+  "contrato": {
+    "2021": {
+      "cobertura": 0.8485,
+      "pj": 0.5246,
+      "clt": 0.6079
+    },
+    "2022": {
+      "cobertura": 0.8503,
+      "pj": 0.595,
+      "clt": 0.51
+    },
+    "2023": {
+      "cobertura": 0.8611,
+      "pj": 0.6841,
+      "clt": 0.4045
+    },
+    "2024": {
+      "cobertura": 0.6796,
+      "pj": 0.7048,
+      "clt": 0.4031
+    },
+    "2025": {
+      "cobertura": 0.705,
+      "pj": 0.6957,
+      "clt": 0.394
+    },
+    "2026": {
+      "cobertura": 0.6464,
+      "pj": 0.7681,
+      "clt": 0.5978
+    }
+  },
+  "maiores_publicadores_2026": [
+    [
+      "sylision",
+      53
+    ],
+    [
+      "strider",
+      19
+    ],
+    [
+      "jobsity",
+      17
+    ],
+    [
+      "evertec",
+      7
+    ],
+    [
+      "igma",
+      7
+    ]
+  ]
+}
