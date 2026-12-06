@@ -1,4 +1,6 @@
 dados/
-saida/
+# saida/ tem CSVs de ~250 MB; só o resumo.json é versionado (o painel e o artigo leem dele)
+saida/*
+!saida/resumo.json
 __pycache__/
 referencia/
