@@ -1,7 +1,7 @@
 ---
 title: "Analisei os 83 mil servidores do registro oficial do MCP: o que eles pedem de você"
 description: "Baixei o registro oficial do Model Context Protocol inteiro, 325 mil versões. Sete em cada dez servidores rodam na máquina de outra pessoa, um em cada quatro pede uma credencial sua e o registro avisa que quase não modera. O que os dados mostram e o que eu confiro antes de instalar."
-pubDate: 2027-01-05
+pubDate: 2026-12-05
 tags: ["ia","mcp","seguranca","dados"]
 cover: "../../assets/capas/registro-mcp-83-mil-servidores.jpg"
 related: ["claude-code-skills-agente-propoe-eu-aprovo", "autonomia-com-sustentacao-engenharia-de-harness"]
@@ -15,7 +15,7 @@ Este artigo abre a série sobre segurança com agentes de IA. O mapa completo es
 
 ## Como li os números
 
-- **Fonte:** a API pública do [registro oficial do MCP](https://registry.modelcontextprotocol.io/), com todas as versões publicadas. A coleta terminou em 6 de dezembro de 2026: **325.645 versões de 83.595 servidores**.
+- **Fonte:** a API pública do [registro oficial do MCP](https://registry.modelcontextprotocol.io/), com todas as versões publicadas. A coleta terminou em 5 de dezembro de 2026: **325.645 versões de 83.595 servidores**.
 - **O que entra na conta:** a versão mais recente de cada servidor ativo, **82.354 servidores**. Versões antigas e servidores descontinuados ficam de fora.
 - **"Pede segredo":** o servidor declara pelo menos uma variável de ambiente ou cabeçalho marcado como secreto, ou com nome de segredo (token, chave, senha, credencial).
 - **O limite:** o registro guarda o que o servidor **declara**, os metadados. Não dá para saber o que o código faz nem quantas pessoas instalaram cada um.
