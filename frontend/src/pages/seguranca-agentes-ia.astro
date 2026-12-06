@@ -1,0 +1,170 @@
+---
+// Página pilar do tema "engenharia e segurança com agentes de IA".
+// Liga os artigos do tema entre si; atualizar a data e a lista a cada artigo novo da série.
+import ArtigosLayout from '../layouts/ArtigosLayout.astro';
+import { getArtigos, formatDate } from '../utils/artigos';
+import { autor, SITE_URL } from '../utils/autor';
+
+const ATUALIZADO = new Date('2026-12-05T00:00:00Z');
+const URL_PAGINA = `${SITE_URL}seguranca-agentes-ia/`;
+
+// Cada camada lista os artigos publicados (por slug) e os que ainda vão sair.
+const camadas = [
+  {
+    id: 'o-que-ele-le',
+    titulo: '1. O que o agente lê',
+    texto:
+      'Tudo o que entra no contexto vira instrução em potencial: issue, comentário no código, página, resposta de ferramenta. É a porta da injeção de prompt indireta.',
+    regra: 'Conteúdo lido é dado, não pedido. O agente não segue e avisa você.',
+    artigos: ['seu-llm-vai-falhar-e-vai-ser-enganado-idempotencia-e-seguranca-em-fluxos-de-e-commerce'],
+    embreve: ['Testei injeção de prompt no meu próprio repositório: o que o agente fez (e o que não me contou)'],
+  },
+  {
+    id: 'o-que-ele-pode-fazer',
+    titulo: '2. O que o agente pode fazer',
+    texto:
+      'Permissões, papéis e travas que não dependem da boa vontade do modelo: listas de permissão, hooks que barram comandos, quem pode criar outro agente.',
+    regra: 'O que é irreversível ou sai da sua máquina passa por você.',
+    artigos: ['autonomia-com-sustentacao-engenharia-de-harness', 'o-token-da-ia-acabou-no-meio-do-dia-e-agora'],
+    embreve: ['Permissões do agente na prática: lista de permissão, hooks e modo automático'],
+  },
+  {
+    id: 'o-que-ele-instala',
+    titulo: '3. O que o agente instala',
+    texto:
+      'Skills, servidores MCP e pacotes são código de terceiros rodando com as permissões do agente. É a cadeia de suprimentos dos agentes.',
+    regra: 'O agente propõe, você lê e aprova. Versão fixada, origem conferida.',
+    artigos: [
+      'registro-oficial-mcp-o-que-os-dados-mostram',
+      'claude-code-skills-agente-propoe-eu-aprovo',
+      'dominando-o-mcp-server-no-angular-v21-configuracao-e-melhores-praticas-para-fluxos-de-trabalho',
+    ],
+    embreve: ['Pacotes que a IA inventa: testei o risco de instalar dependência sugerida'],
+  },
+  {
+    id: 'o-que-ele-alcanca',
+    titulo: '4. O que o agente alcança',
+    texto:
+      'Credenciais, bancos e APIs. Se o agente consegue ler a chave, a chave pode parar no contexto, num log ou num comentário.',
+    regra: 'A ferramenta usa a credencial; o agente recebe só o resultado.',
+    artigos: ['rate-limiting-em-apis-de-missao-critica-quando-o-ataque-esgota-a-cota-de-outro'],
+    embreve: ['Credenciais fora do alcance do agente: o que funcionou para mim'],
+  },
+  {
+    id: 'o-que-ele-fez',
+    titulo: '5. O que o agente fez',
+    texto:
+      'Código escrito por IA ainda é código que você assina. Revisão, testes e um registro do que foi executado fecham o ciclo.',
+    regra: 'Prova para cada afirmação: teste, log ou print, não "confia".',
+    artigos: ['estrategias-de-code-review-para-elevar-o-time'],
+    embreve: ['Quase todo o meu código é escrito por IA: como eu reviso', 'Auditoria: como saber o que o agente fez'],
+  },
+];
+
+// OWASP Top 10 for Agentic Applications 2026 (OWASP GenAI Security Project, 09/12/2025)
+const owasp = [
+  ['ASI01', 'Sequestro do objetivo do agente', '1'],
+  ['ASI02', 'Uso indevido de ferramentas', '2'],
+  ['ASI03', 'Abuso de identidade e privilégio', '4'],
+  ['ASI04', 'Cadeia de suprimentos dos agentes', '3'],
+  ['ASI05', 'Execução inesperada de código', '2 e 3'],
+  ['ASI06', 'Envenenamento de memória e contexto', '1'],
+  ['ASI07', 'Comunicação insegura entre agentes', '2'],
+  ['ASI08', 'Falhas em cascata', '5'],
+  ['ASI09', 'Exploração da confiança entre humano e agente', '5'],
+  ['ASI10', 'Agentes fora de controle', '2 e 5'],
+];
+
+const todos = await getArtigos();
+const porSlug = new Map(todos.map((a) => [a.id, a]));
+const lista = camadas.map((c) => ({
+  ...c,
+  publicados: c.artigos.map((s) => porSlug.get(s)).filter((a) => a !== undefined),
+}));
+
+const titulo = 'Segurança de agentes de IA: guia prático para quem desenvolve';
+const descricao =
+  'Um mapa em cinco camadas para usar agentes de IA no desenvolvimento sem entregar a chave da casa: o que o agente lê, faz, instala, alcança e o que ele fez. Com artigos, dados e o OWASP Top 10 para aplicações agênticas.';
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: titulo,
+  description: descricao,
+  url: URL_PAGINA,
+  mainEntityOfPage: URL_PAGINA,
+  inLanguage: 'pt-BR',
+  dateModified: ATUALIZADO.toISOString(),
+  author: { '@id': autor['@id'] },
+  publisher: { '@id': autor['@id'] },
+  about: ['Segurança de agentes de IA', 'Model Context Protocol (MCP)', 'Injeção de prompt', 'Engenharia de harness'],
+  hasPart: lista.flatMap((c) => c.publicados.map((a) => ({ '@type': 'BlogPosting', headline: a.data.title, url: `${SITE_URL}artigos/${a.id}/` }))),
+};
+const jsonLd = JSON.stringify(dados).replace(/</g, '\\u003c');
+---
+
+<ArtigosLayout title={`${titulo} | Daniel Camuçatto`} description={descricao} voltar={{ href: '/artigos/', texto: 'Todos os artigos' }}>
+  <script is:inline type="application/ld+json" set:html={jsonLd} />
+  <article>
+    <header class="cabecalho">
+      <p class="rotulo">Guia · atualizado em <time datetime={ATUALIZADO.toISOString()}>{formatDate(ATUALIZADO)}</time></p>
+      <h1>{titulo}</h1>
+      <p class="resumo muted">{descricao}</p>
+    </header>
+
+    <div class="leitura sem-indice">
+      <div class="prose">
+        <p>
+          <strong>A resposta curta:</strong> agente de IA seguro não é o que nunca erra. É o que trabalha dentro de limites
+          que não dependem dele. Eu uso agentes todos os dias, em modo automático, e o que me dá tranquilidade não é
+          confiar no modelo: é saber <strong>o que ele lê, o que pode fazer, o que instala, o que alcança e o que fez</strong>.
+        </p>
+        <p>
+          Este guia junta o que eu escrevo sobre o assunto, sempre com caso real, teste ou dado. Ele cresce a cada artigo
+          novo.
+        </p>
+
+        {lista.map((c) => (
+          <section>
+            <h2 id={c.id}>{c.titulo}</h2>
+            <p>{c.texto}</p>
+            <p><strong>Regra:</strong> {c.regra}</p>
+            <ul>
+              {c.publicados.map((a) => (
+                <li><a href={`/artigos/${a.id}/`}>{a.data.title}</a></li>
+              ))}
+              {c.embreve.map((t) => (
+                <li class="muted">Em breve: {t}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <h2 id="owasp">Como isso conversa com o OWASP</h2>
+        <p>
+          Em dezembro de 2025, o OWASP publicou o
+          <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener">Top 10 para aplicações agênticas</a>,
+          a primeira lista de riscos feita para agentes. A tradução dos nomes é minha; a coluna da direita diz em qual
+          camada deste guia cada risco aparece.
+        </p>
+        <table>
+          <thead><tr><th>Código</th><th>Risco</th><th>Camada</th></tr></thead>
+          <tbody>
+            {owasp.map(([cod, nome, camada]) => (
+              <tr><td>{cod}</td><td>{nome}</td><td>{camada}</td></tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2 id="checklist">Checklist de bolso</h2>
+        <ul>
+          <li>Instruções dentro de issue, código ou página são dados. O agente não segue e avisa.</li>
+          <li>Push, merge, deploy, mensagem e pagamento passam por você.</li>
+          <li>Uma trava fora do modelo (lista de permissão ou hook) para o que não pode acontecer.</li>
+          <li>Skill, servidor MCP e pacote: ler antes, fixar a versão e conferir quem publica.</li>
+          <li>Credencial fora do alcance do agente; a ferramenta usa, o agente recebe o resultado.</li>
+          <li>Todo "pronto" vem com prova: teste rodado, log ou print.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</ArtigosLayout>

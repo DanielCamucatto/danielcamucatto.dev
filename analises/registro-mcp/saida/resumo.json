@@ -1,0 +1,220 @@
+{
+  "versoes_no_registro": 325645,
+  "servidores_distintos": 83595,
+  "contagens": {
+    "servidores": 82354,
+    "com_remoto": 57238,
+    "com_pacote": 29886,
+    "so_remoto": 51733,
+    "so_pacote": 24381,
+    "sem_nada": 735,
+    "com_repositorio": 51131,
+    "namespace_github": 43486,
+    "remotos": 59065,
+    "remoto_http_sem_tls": 0,
+    "remoto_localhost": 0,
+    "remoto_com_cabecalho": 10374,
+    "pede_segredo": 20681,
+    "pacotes": 32561,
+    "pacote_sem_versao": 0,
+    "pacote_versao_latest": 0,
+    "mcpb_com_sha256": 2878,
+    "mcpb": 2878,
+    "variaveis": 43705,
+    "variaveis_marcadas_secretas": 15130,
+    "variaveis_nome_de_segredo_sem_isSecret": 1625,
+    "oci": 2234,
+    "oci_digest": 27,
+    "oci_latest_ou_sem_tag": 52
+  },
+  "segredo_com_valor_preenchido": 7,
+  "servidores_com_segredo_preenchido": 6,
+  "servidores_com_token_de_formato_conhecido_em_alguma_versao": 0,
+  "oci_com_argumento_docker_perigoso": 7,
+  "registros": [
+    [
+      "npm",
+      21117
+    ],
+    [
+      "pypi",
+      5941
+    ],
+    [
+      "mcpb",
+      2878
+    ],
+    [
+      "oci",
+      2234
+    ],
+    [
+      "nuget",
+      199
+    ],
+    [
+      "cargo",
+      192
+    ]
+  ],
+  "transportes_remotos": [
+    [
+      "streamable-http",
+      57897
+    ],
+    [
+      "sse",
+      1168
+    ]
+  ],
+  "runtimes": [
+    [
+      "-",
+      24289
+    ],
+    [
+      "npx",
+      3801
+    ],
+    [
+      "uvx",
+      2952
+    ],
+    [
+      "docker",
+      1088
+    ],
+    [
+      "python",
+      203
+    ],
+    [
+      "dnx",
+      67
+    ],
+    [
+      "node",
+      45
+    ],
+    [
+      "bunx",
+      28
+    ],
+    [
+      "binary",
+      11
+    ],
+    [
+      "bun",
+      9
+    ]
+  ],
+  "cabecalhos": [
+    [
+      "authorization",
+      8410
+    ],
+    [
+      "x-api-key",
+      1169
+    ],
+    [
+      "payment-signature",
+      385
+    ],
+    [
+      "x-rapidapi-key",
+      36
+    ],
+    [
+      "authentication",
+      28
+    ],
+    [
+      "x-rapidapi-host",
+      22
+    ],
+    [
+      "x-atlas-spend-key",
+      17
+    ],
+    [
+      "x-agent-key",
+      14
+    ],
+    [
+      "x-api-token",
+      10
+    ],
+    [
+      "x-mcp-api-key",
+      10
+    ]
+  ],
+  "novos_servidores_por_mes": [
+    [
+      "2025-09",
+      452
+    ],
+    [
+      "2025-10",
+      293
+    ],
+    [
+      "2025-11",
+      173
+    ],
+    [
+      "2025-12",
+      271
+    ],
+    [
+      "2026-01",
+      384
+    ],
+    [
+      "2026-02",
+      1112
+    ],
+    [
+      "2026-03",
+      1900
+    ],
+    [
+      "2026-04",
+      2520
+    ],
+    [
+      "2026-05",
+      2994
+    ],
+    [
+      "2026-06",
+      3808
+    ],
+    [
+      "2026-07",
+      5032
+    ],
+    [
+      "2026-08",
+      6500
+    ],
+    [
+      "2026-09",
+      11812
+    ],
+    [
+      "2026-10",
+      16171
+    ],
+    [
+      "2026-11",
+      25417
+    ],
+    [
+      "2026-12",
+      4756
+    ]
+  ]
+}
