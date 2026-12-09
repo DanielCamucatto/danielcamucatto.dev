@@ -63,7 +63,7 @@
       "role": "Ingeniero FullStack",
       "company": "Mtrix",
       "description": [
-        "Lideré la arquitectura y el desarrollo de una solución de generación y versionado de informes sobre datos de Big Data, que generó un aumento del 30% en los ingresos de la empresa.",
+        "Lideré la arquitectura y el desarrollo de una solución de generación y versionado de informes sobre datos de Big Data, que generó un aumento del 23% en los ingresos de la empresa.",
         "Construí dashboards con Qlik Sense y Mashup que apoyaron decisiones estratégicas y procesé datos con Python, Spark, SQL y Trino.",
         "Implementé CI/CD con Terraform y pruebas automatizadas, y monitoreé las aplicaciones con Datadog, Docker y Kubernetes."
       ],
