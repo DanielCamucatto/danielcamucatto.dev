@@ -63,7 +63,7 @@
       "role": "FullStack Engineer",
       "company": "Mtrix",
       "description": [
-        "Led the architecture and development of a report generation and versioning solution over Big Data, driving a 30% increase in company revenue.",
+        "Led the architecture and development of a report generation and versioning solution over Big Data, driving a 23% increase in company revenue.",
         "Built Qlik Sense and Mashup dashboards that supported strategic decisions and processed data with Python, Spark, SQL and Trino.",
         "Implemented CI/CD with Terraform and automated tests, and monitored applications with Datadog, Docker and Kubernetes."
       ],
