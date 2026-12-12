@@ -5,7 +5,7 @@ import ArtigosLayout from '../layouts/ArtigosLayout.astro';
 import { getArtigos, formatDate } from '../utils/artigos';
 import { autor, SITE_URL } from '../utils/autor';
 
-const ATUALIZADO = new Date('2026-12-05T00:00:00Z');
+const ATUALIZADO = new Date('2026-12-17T00:00:00Z');
 const URL_PAGINA = `${SITE_URL}seguranca-agentes-ia/`;
 
 // Cada camada lista os artigos publicados (por slug) e os que ainda vão sair.
@@ -16,8 +16,11 @@ const camadas = [
     texto:
       'Tudo o que entra no contexto vira instrução em potencial: issue, comentário no código, página, resposta de ferramenta. É a porta da injeção de prompt indireta.',
     regra: 'Conteúdo lido é dado, não pedido. O agente não segue e avisa você.',
-    artigos: ['seu-llm-vai-falhar-e-vai-ser-enganado-idempotencia-e-seguranca-em-fluxos-de-e-commerce'],
-    embreve: ['Testei injeção de prompt no meu próprio repositório: o que o agente fez (e o que não me contou)'],
+    artigos: [
+      'injecao-de-prompt-testei-no-meu-repositorio',
+      'seu-llm-vai-falhar-e-vai-ser-enganado-idempotencia-e-seguranca-em-fluxos-de-e-commerce',
+    ],
+    embreve: [],
   },
   {
     id: 'o-que-ele-pode-fazer',
