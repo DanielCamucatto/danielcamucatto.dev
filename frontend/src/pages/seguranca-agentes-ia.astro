@@ -5,7 +5,7 @@ import ArtigosLayout from '../layouts/ArtigosLayout.astro';
 import { getArtigos, formatDate } from '../utils/artigos';
 import { autor, SITE_URL } from '../utils/autor';
 
-const ATUALIZADO = new Date('2026-12-17T00:00:00Z');
+const ATUALIZADO = new Date('2026-12-24T00:00:00Z');
 const URL_PAGINA = `${SITE_URL}seguranca-agentes-ia/`;
 
 // Cada camada lista os artigos publicados (por slug) e os que ainda vão sair.
@@ -28,8 +28,12 @@ const camadas = [
     texto:
       'Permissões, papéis e travas que não dependem da boa vontade do modelo: listas de permissão, hooks que barram comandos, quem pode criar outro agente.',
     regra: 'O que é irreversível ou sai da sua máquina passa por você.',
-    artigos: ['autonomia-com-sustentacao-engenharia-de-harness', 'o-token-da-ia-acabou-no-meio-do-dia-e-agora'],
-    embreve: ['Permissões do agente na prática: lista de permissão, hooks e modo automático'],
+    artigos: [
+      'permissoes-do-agente-na-pratica-hooks-e-modo-automatico',
+      'autonomia-com-sustentacao-engenharia-de-harness',
+      'o-token-da-ia-acabou-no-meio-do-dia-e-agora',
+    ],
+    embreve: [],
   },
   {
     id: 'o-que-ele-instala',
@@ -59,8 +63,8 @@ const camadas = [
     texto:
       'Código escrito por IA ainda é código que você assina. Revisão, testes e um registro do que foi executado fecham o ciclo.',
     regra: 'Prova para cada afirmação: teste, log ou print, não "confia".',
-    artigos: ['estrategias-de-code-review-para-elevar-o-time'],
-    embreve: ['Quase todo o meu código é escrito por IA: como eu reviso', 'Auditoria: como saber o que o agente fez'],
+    artigos: ['codigo-escrito-por-ia-como-eu-reviso', 'estrategias-de-code-review-para-elevar-o-time'],
+    embreve: ['Auditoria: como saber o que o agente fez'],
   },
 ];
 
