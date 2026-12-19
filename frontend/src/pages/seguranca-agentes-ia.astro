@@ -5,7 +5,7 @@ import ArtigosLayout from '../layouts/ArtigosLayout.astro';
 import { getArtigos, formatDate } from '../utils/artigos';
 import { autor, SITE_URL } from '../utils/autor';
 
-const ATUALIZADO = new Date('2026-12-22T00:00:00Z');
+const ATUALIZADO = new Date('2026-12-24T00:00:00Z');
 const URL_PAGINA = `${SITE_URL}seguranca-agentes-ia/`;
 
 // Cada camada lista os artigos publicados (por slug) e os que ainda vão sair.
@@ -28,8 +28,12 @@ const camadas = [
     texto:
       'Permissões, papéis e travas que não dependem da boa vontade do modelo: listas de permissão, hooks que barram comandos, quem pode criar outro agente.',
     regra: 'O que é irreversível ou sai da sua máquina passa por você.',
-    artigos: ['autonomia-com-sustentacao-engenharia-de-harness', 'o-token-da-ia-acabou-no-meio-do-dia-e-agora'],
-    embreve: ['Permissões do agente na prática: lista de permissão, hooks e modo automático'],
+    artigos: [
+      'permissoes-do-agente-na-pratica-hooks-e-modo-automatico',
+      'autonomia-com-sustentacao-engenharia-de-harness',
+      'o-token-da-ia-acabou-no-meio-do-dia-e-agora',
+    ],
+    embreve: [],
   },
   {
     id: 'o-que-ele-instala',
